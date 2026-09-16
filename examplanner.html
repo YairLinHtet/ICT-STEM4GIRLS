@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="js/script.js" defer></script>
+    <script src="js/examplan-ai.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Manufacturing+Consent&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Mystery+Quest&family=Pixelify+Sans:wght@400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="assets/stem4girls-favicon.svg" />
+
+    <title>STEMFORGIRLS</title>
+  </head>
+  <body>
+    <header></header>
+    <main>
+      <section class="exam-planAI-container">
+        <div class="exam-form-heading">
+          <h1 class="exam-plan-title">Plan Exam With AI</h1>
+          <p class="exam-plan-subtitle">
+            Make study plan with AI for Upcoming Exam to get a best result and
+            grade
+          </p>
+        </div>
+        <form action="" id="exam-form" class="form-vertical">
+          <div class="input-group">
+            <label for="Remaining-Day">Remaining Day</label>
+            <input
+              type="text"
+              name="remainday"
+              id="remainDay"
+              placeholder="Eg,. 30days remain"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label for="Study-Time">Study Time Per Day</label>
+            <input
+              type="text"
+              name="studytime"
+              id="studyTime"
+              placeholder="Eg,. 5hours per day"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label for="Subject and Priority">Subject & Priority</label>
+            <div id="sub-pri-container">
+              <div class="sub-pri-row">
+                <input
+                  type="text"
+                  name="subject"
+                  id="sub-input"
+                  placeholder="Eg, English"
+                  required
+                />
+                <select
+                  name="pri-select"
+                  id="pri-select"
+                  class="priority-select"
+                >
+                  <option value="High">HIGH</option>
+                  <option value="Mid">MID</option>
+                  <option value="Low">LOW</option>
+                </select>
+                <button
+                  name="addSubPriRow"
+                  class="icon-btn"
+                  onclick="addSubPri()"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="submit-button-container">
+            <button type="submit" id="plan-submit-btn" class="submit-btn">
+              Generate Plan
+            </button>
+          </div>
+        </form>
+      </section>
+      <section class="ai-reponse"></section>
+    </main>
+    <footer>
+      <small
+        >&copy; 2026 STEM4GIRLS, Developed by Yair Linn Htet for Industrial
+        Training at Myingyan G.T.I</small
+      >
+    </footer>
+  </body>
+</html>

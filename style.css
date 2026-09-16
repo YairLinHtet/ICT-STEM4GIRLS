@@ -9,10 +9,9 @@
   --primary-color: rgb(240, 230, 230);
   --logo-font-size: clamp(1.2rem, 0.971rem + 1.143vw, 2rem);
   --nav-link-font-size: clamp(0.8rem, 0.743rem + 0.286vw, 1rem);
-  --footer-font-size: 0.6rem;
-  --heading-font-size: 1.5rem;
-  --para-font-size: 1rem;
-  --button-font-size: 1rem;
+  --card-heading: clamp(1rem, 0.714rem + 1.429vw, 2rem);
+  --card-subtitle: clamp(0.8rem, 0.743rem + 0.286vw, 1rem);
+  --card-link: clamp(0.5rem, 0.357rem + 0.714vw, 1rem);
 }
 
 body {
@@ -32,6 +31,7 @@ header {
   align-items: center;
   border-bottom: 1px solid #ac4086;
 }
+
 .logo {
   margin-right: auto;
   color: var(--primary-color);
@@ -81,12 +81,13 @@ footer {
   color: white;
 }
 footer small {
-  font-size: var(--footer-font-size);
+  font-size: clamp(0.3rem, 0.214rem + 0.429vw, 0.6rem);
 }
 
 /* Main Page Stem Card Css  */
 .stem-card-wrapper {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   width: 100%;
@@ -129,7 +130,15 @@ footer small {
   background-color: rgb(103, 149, 33);
   border: 2px solid rgb(63, 173, 190);
 }
-
+.stem-card-head {
+  font-size: var(--card-heading);
+}
+.stem-cards .stem-card-parg {
+  font-size: var(--card-subtitle);
+}
+.stem-cards .stem-card-link {
+  font-size: var(--card-link);
+}
 /* About Page Css */
 
 .about-project,
@@ -182,9 +191,12 @@ footer small {
 .teacher-rating h2 {
   text-align: center;
 }
-/* Roadmap & Schdule Css */
+/*===================================================================
+ Roadmap & Schdule Css
+ ==================================================================== */
 .roadmap-form-container,
-.schedule-form-container {
+.schedule-form-container,
+.exam-planAI-container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -195,20 +207,26 @@ footer small {
 }
 
 .roadmap-form-heading,
-.schedule-heading {
+.schedule-heading,
+.exam-form-heading {
   margin: 4rem 0;
   display: grid;
   gap: 1rem;
 }
 .roadmap-title,
-.schedule-title {
-  font-size: 3rem;
+.schedule-title,
+.exam-plan-title {
+  font-size: clamp(1.3rem, 0.886rem + 2.071vw, 2.75rem);
 }
 .roadmap-subtitle,
-.schedule-subtitle {
-  font-size: 1rem;
+.schedule-subtitle,
+.exam-plan-subtitle {
+  font-size: clamp(0.8rem, 0.743rem + 0.286vw, 1rem);
 }
-/* Roadmap Css */
+
+/* ===========================================
+ Roadmap Css 
+ ===================================================*/
 
 .form-container {
   display: grid;
@@ -223,7 +241,7 @@ footer small {
   gap: 1rem;
 }
 .input-group label {
-  font-size: 1.3rem;
+  font-size: clamp(0.7rem, 0.557rem + 0.714vw, 1.2rem);
   font-weight: 600;
 }
 
@@ -241,6 +259,7 @@ footer small {
 
 .input-group input::placeholder {
   color: #4a4a4a;
+  font-size: clamp(0.6rem, 0.486rem + 0.571vw, 1rem);
 }
 .input-group input:focus {
   border-color: yellow;
@@ -261,6 +280,7 @@ footer small {
   padding: 0.8rem 2rem;
   border-radius: 0.5rem;
   cursor: pointer;
+  font-size: clamp(0.6rem, 0.486rem + 0.571vw, 1rem);
 }
 .form-vertical {
   display: flex;
@@ -294,7 +314,8 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   transform: scale(1.2);
 }
 
-.subject-row {
+.subject-row,
+.sub-pri-row {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -307,6 +328,8 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   border-radius: 0.5rem;
   color: var(--primary-color);
   background-color: transparent;
+  font-size: clamp(0.8rem, 0.743rem + 0.286vw, 1rem);
+  width: 100px;
 }
 .priority-select option {
   background-color: #92b4ec;
@@ -322,19 +345,21 @@ select:open::picker-icon {
   rotate: -180deg;
 }
 .icon-btn {
-  font-size: 1rem;
+  /* font-size: 1rem; */
   font-weight: bold;
   color: #000;
   background-color: #92b4ec;
   border: none;
   border-radius: 0.5rem;
   padding: 0.8rem;
+  max-width: 50px;
 }
 .submit-btn {
   width: fit-content;
   align-self: center;
 }
-#subject-container {
+#subject-container,
+#sub-pri-container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -343,7 +368,7 @@ select:open::picker-icon {
   transition: all 1s ease;
 }
 
-/* Responsive Mobile Css */
+/* Responsive Mobile Css  Nav bar*/
 
 @media (max-width: 800px) {
   #open-navbar-btn,
@@ -391,10 +416,10 @@ select:open::picker-icon {
     width: 100%;
   }
 
-  .stem-card-wrapper {
+  .project-key-wrapper {
     flex-direction: column;
   }
-  .project-key-wrapper {
+  .stem-card-wrapper {
     flex-direction: column;
   }
 }
@@ -405,6 +430,9 @@ select:open::picker-icon {
   }
   .submit-button-container {
     grid-column: span 1;
+  }
+  .time-group {
+    flex-direction: column;
   }
 }
 
@@ -419,10 +447,6 @@ select:open::picker-icon {
     grid-template-columns: 1fr !important; /* ဖုန်းမျက်နှာပြင်တွင် ၁ ကော်လံတည်း ပြောင်းမည် */
     gap: 15px;
     padding: 10px;
-  }
-
-  .roadmap-title {
-    font-size: 2rem !important;
   }
 }
 
