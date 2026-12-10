@@ -1,39 +1,39 @@
+// Subject + Priority row အသစ်တစ်ကြောင်း ထပ်ထည့်တဲ့ function
 function addSubjectRow() {
   const subjectContainer = document.getElementById("subject-container");
-  const subjectAdd = document.createElement("div");
-  subjectAdd.className = "subject-row";
-  subjectAdd.innerHTML = `
-               <input
-                  type="text"
-                  name="subject"
-                  id="subject-input"
-                  placeholder="eg., Coding Frontend"
-                  required
-                />
-                <select
-                  name="priority-select"
-                  id="priority-select"
-                  class="priority-select"
-                >
-                  <option value="High">High</option>
-                  <option value="Medium">Medium</option>
-                  <option value="Low">Low</option>
-                </select>
-                <button
-                  type="button"
-                  class="icon-btn"
-                  onclick="this.parentElement.remove()"
-                >
-                  -
-                </button>
+  if (!subjectContainer) return;
 
-        `;
-  subjectContainer.appendChild(subjectAdd);
+  const subjectRow = document.createElement("div");
+  subjectRow.className = "subject-row";
+  subjectRow.innerHTML = `
+    <input
+      type="text"
+      name="subject"
+      class="subject-input"
+      placeholder="eg., Coding Frontend"
+      required
+    />
+    <select
+      name="priority-select"
+      class="priority-select"
+    >
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+    <button
+      type="button"
+      class="icon-btn"
+      onclick="this.parentElement.remove()"
+    >
+      -
+    </button>
+  `;
+
+  subjectContainer.appendChild(subjectRow);
 }
 
-//function code for AI api
 // js/schedule-ai.js
-
 document.addEventListener("DOMContentLoaded", () => {
   const scheduleForm = document.getElementById("schedule-form");
   if (scheduleForm) {
@@ -41,20 +41,18 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-// စမ်းသပ်ရလွယ်ကူစေရန် (Production တွင် false ပြောင်းပါ)
+// စမ်းသပ်ချိန်မှာ true ထားပါ၊ Production တင်ရင် false ပြောင်းပါ
 const TEST_MODE = false;
 
-/**
- * Form Submit လုပ်ချိန်တွင် အလုပ်လုပ်မည့် စနစ်
- */
+// Schedule form submit လုပ်တဲ့အခါ အလုပ်လုပ်မယ့် main function
 async function handleScheduleSubmit(event) {
   event.preventDefault();
 
-  // js/script.js ထဲက ဘုံ Function ကို လှမ်းသုံးပြီး Limit စစ်ခြင်း
+  // js/script.js ထဲက ဘုံ daily limit function ကို ခေါ်သုံးပါတယ်
   const canProceed = checkSharedDailyLimit(
     "stem_schedule_done",
     "#ai-schedule-result-section",
-    "ယနေ့အတွက် အချိန်ဇယားဖန်တီးခွင့် (၁) ကြိမ် ပြည့်သွားပါပြီ။ မနက်ဖြန်မှ ပြန်လည်စမ်းသပ်ပေးပါဗျာ။",
+    "ယနေ့အတွက် အချိန်ဇယားဖန်တီးခွင့် (၁) ကြိမ် ပြည့်သွားပါပြီ။ မနက်ဖြန်မှ ပြန်လည်စမ်းသပ်ပေးပါ။",
     TEST_MODE,
   );
 
@@ -65,19 +63,20 @@ async function handleScheduleSubmit(event) {
   const breakTime = document.getElementById("break-time").value;
   const generateBtn = document.getElementById("generate-btn");
 
-  // Dynamic Dynamic Rows များထဲမှ Data များကို စုဆောင်းခြင်း
+  // ထပ်ထည့်ထားတဲ့ subject row တွေထဲက data တွေကို array ထဲ စုယူပါတယ်
   const subjectRows = document.querySelectorAll(".subject-row");
   const selectedSubjects = [];
 
   subjectRows.forEach((row) => {
-    const subjectInput = row.querySelector('input[name="subject"]').value;
-    const prioritySelect = row.querySelector(
-      'select[name="priority-select"]',
-    ).value;
-    if (subjectInput) {
+    const subjectInput = row.querySelector('input[name="subject"]');
+    const prioritySelect = row.querySelector('select[name="priority-select"]');
+    const subjectValue = subjectInput ? subjectInput.value.trim() : "";
+    const priorityValue = prioritySelect ? prioritySelect.value : "Medium";
+
+    if (subjectValue) {
       selectedSubjects.push({
-        subject: subjectInput,
-        priority: prioritySelect,
+        subject: subjectValue,
+        priority: priorityValue,
       });
     }
   });
@@ -90,24 +89,24 @@ async function handleScheduleSubmit(event) {
     "You are an expert academic time-management coach. You optimize daily learning structures using techniques like time-blocking based on user's available hours and strict break rules. You must respond ONLY in a valid JSON object format.";
 
   const userPrompt = `Create a strict, time-blocked study schedule based on these constraints:
-  - Total Available Window: From ${startTime} to ${endTime}
-  - Designated Break Duration: ${breakTime} between study blocks
-  - Subjects & Priorities to accommodate: ${JSON.stringify(selectedSubjects)}
-  
-  Allocate more time blocks or earlier slots to 'High' priority subjects. Include the breaks dynamically.
-  Output the response exactly in this JSON structure:
-  {
-    "timeManagementFramework": "Framework Name (e.g., Time-Blocking Matrix)",
-    "overallStrategy": "Brief summary of how the priorities were managed",
-    "scheduleSlots": [
-      {
-        "time": "HH:MM AM/PM - HH:MM AM/PM",
-        "activity": "Study: [Subject Name] / Break Time / Review",
-        "priorityTag": "High / Medium / Low / None",
-        "tasks": ["Task details or subtopics to cover"]
-      }
-    ]
-  }`;
+- Total Available Window: From ${startTime} to ${endTime}
+- Designated Break Duration: ${breakTime} between study blocks
+- Subjects & Priorities to accommodate: ${JSON.stringify(selectedSubjects)}
+
+Allocate more time blocks or earlier slots to 'High' priority subjects. Include the breaks dynamically.
+Output the response exactly in this JSON structure:
+{
+  "timeManagementFramework": "Framework Name (e.g., Time-Blocking Matrix)",
+  "overallStrategy": "Brief summary of how the priorities were managed",
+  "scheduleSlots": [
+    {
+      "time": "HH:MM AM/PM - HH:MM AM/PM",
+      "activity": "Study: [Subject Name] / Break Time / Review",
+      "priorityTag": "High / Medium / Low / None",
+      "tasks": ["Task details or subtopics to cover"]
+    }
+  ]
+}`;
 
   try {
     const response = await fetch("/.netlify/functions/generate-schedule", {
@@ -142,23 +141,53 @@ async function handleScheduleSubmit(event) {
   }
 }
 
-/**
- * AI Result Response
- */
+// AI ဆီက ပြန်လာတဲ့ schedule data ကို screen ပေါ်မှာ card တွေအဖြစ် ပြသတဲ့ function
 function displayScheduleResult(data) {
-  let mainElement = document.querySelector("main");
+  const parentContainer = document.querySelector("main") || document.body;
   let resultSection = document.getElementById("ai-schedule-result-section");
 
-  // If no AI reponse HTML TAG create a new tag
+  // Result section မရှိသေးရင် အသစ်တစ်ခု ဆောက်ထည့်ပါတယ်
   if (!resultSection) {
     resultSection = document.createElement("section");
     resultSection.id = "ai-schedule-result-section";
-    mainElement.appendChild(resultSection);
+    parentContainer.appendChild(resultSection);
   }
 
-  resultSection.innerHTML = "";
+  const slotsHtml = data.scheduleSlots
+    .map((slot) => {
+      const isBreak = slot.activity.toLowerCase().includes("break");
+      const cardClass = isBreak
+        ? "timeline-card break-card"
+        : "timeline-card study-card";
 
-  let htmlContent = `
+      const priorityBadge =
+        !isBreak && slot.priorityTag !== "None"
+          ? `<span class="badge badge-${slot.priorityTag.toLowerCase()}">${slot.priorityTag} Priority</span>`
+          : "";
+
+      const tasksHtml =
+        slot.tasks && slot.tasks.length > 0
+          ? `<ul>${slot.tasks.map((task) => `<li>${task}</li>`).join("")}</ul>`
+          : "";
+
+      return `
+        <div class="${cardClass}">
+          <div class="timeline-time-box">
+            <span class="time-text">⏰ ${slot.time}</span>
+          </div>
+          <div class="timeline-body-box">
+            <div class="timeline-title-row">
+              <h4>${slot.activity}</h4>
+              ${priorityBadge}
+            </div>
+            ${tasksHtml}
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  resultSection.innerHTML = `
     <div class="schedule-output-wrapper">
       <div class="schedule-output-header">
         <h3 class="output-title">🎯 AI Generated Smart Schedule</h3>
@@ -166,35 +195,10 @@ function displayScheduleResult(data) {
         <p class="output-strategy"><strong>Strategy:</strong> ${data.overallStrategy}</p>
       </div>
       <div class="timeline-container">
+        ${slotsHtml}
+      </div>
+    </div>
   `;
 
-  data.scheduleSlots.forEach((slot) => {
-    const isBreak = slot.activity.toLowerCase().includes("break");
-    const cardClass = isBreak
-      ? "timeline-card break-card"
-      : "timeline-card study-card";
-    const priorityBadge =
-      !isBreak && slot.priorityTag !== "None"
-        ? `<span class="badge badge-${slot.priorityTag.toLowerCase()}">${slot.priorityTag} Priority</span>`
-        : "";
-
-    htmlContent += `
-      <div class="${cardClass}">
-        <div class="timeline-time-box">
-          <span class="time-text">⏰ ${slot.time}</span>
-        </div>
-        <div class="timeline-body-box">
-          <div class="timeline-title-row">
-            <h4>${slot.activity}</h4>
-            ${priorityBadge}
-          </div>
-          ${slot.tasks && slot.tasks.length > 0 ? `<ul>${slot.tasks.map((t) => `<li>${t}</li>`).join("")}</ul>` : ""}
-        </div>
-      </div>
-    `;
-  });
-
-  htmlContent += `</div></div>`;
-  resultSection.innerHTML = htmlContent;
   resultSection.scrollIntoView({ behavior: "smooth" });
 }
